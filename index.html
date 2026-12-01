@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Para a pessoa mais especial </title>
+
+<title>Para a pessoa mais especial</title>
 
 <style>
+
+/* CONFIGURAÇÕES GERAIS */
 
 * {
     margin: 0;
@@ -13,44 +17,89 @@
     box-sizing: border-box;
 }
 
+:root {
+    --roxo: #c77dff;
+    --roxo-claro: #e0b5ff;
+    --fundo: #0c0712;
+    --texto: #ffffff;
+    --texto-suave: #c9bdd3;
+}
+
 body {
-    background: #100817;
-    color: white;
+    background: var(--fundo);
+    color: var(--texto);
     font-family: Arial, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
 }
 
-/* Fundo */
+/* FUNDO */
 
 .background {
     position: fixed;
     inset: 0;
+    z-index: -3;
+
     background:
-    radial-gradient(circle at top, #572477 0%, transparent 55%),
-    linear-gradient(160deg, #160b20, #09060e);
-    z-index: -2;
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(119, 48, 158, 0.35),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(91, 37, 125, 0.15),
+            transparent 40%
+        ),
+        linear-gradient(
+            160deg,
+            #160b20,
+            #09060e
+        );
 }
 
-/* Corações */
+/* BRILHO DO FUNDO */
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 30%,
+            rgba(255,255,255,0.015),
+            transparent 70%
+        );
+}
+
+/* CORAÇÕES ANIMADOS */
 
 .heart {
     position: fixed;
-    bottom: -30px;
-    color: #c77dff;
-    animation: subir linear infinite;
+    bottom: -40px;
+    color: var(--roxo);
     opacity: 0;
+    pointer-events: none;
     z-index: -1;
+
+    animation: subir linear forwards;
+
+    filter: drop-shadow(
+        0 0 8px rgba(199,125,255,0.5)
+    );
 }
 
 @keyframes subir {
+
     0% {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
 
     20% {
-        opacity: 0.8;
+        opacity: 0.65;
     }
 
     100% {
@@ -59,56 +108,86 @@ body {
     }
 }
 
-/* Conteúdo */
+/* CONTEÚDO PRINCIPAL */
 
 .container {
     width: 90%;
-    max-width: 430px;
+    max-width: 650px;
     margin: auto;
-    padding: 45px 0;
+    padding: 65px 0 35px;
 }
 
-/* Cabeçalho */
+/* CABEÇALHO */
 
 .topo {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 38px;
+    animation: aparecer 1s ease;
 }
 
 .topo span {
-    color: #d8a3ff;
-    font-size: 13px;
-    letter-spacing: 4px;
+    display: inline-block;
+    color: var(--roxo-claro);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-transform: uppercase;
 }
 
 .topo h1 {
-    margin-top: 12px;
-    font-size: 32px;
-    background: linear-gradient(90deg, #fff, #d69aff);
+    margin-top: 18px;
+    font-size: clamp(29px, 7vw, 42px);
+    font-weight: 600;
+    letter-spacing: -1px;
+
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #e0b5ff,
+        #b76aff
+    );
+
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-/* Cartão */
+/* CARTÃO PRINCIPAL */
 
 .card {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(220,170,255,0.18);
-    border-radius: 22px;
-    padding: 25px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 10px 40px #00000055;
+    position: relative;
+
+    background: rgba(255,255,255,0.045);
+
+    border: 1px solid rgba(220,170,255,0.16);
+
+    border-radius: 26px;
+
+    padding: 28px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+
+    animation: aparecer 1.2s ease;
 }
 
-/* Imagem */
+/* IMAGEM */
 
 .capa {
     width: 100%;
     height: auto;
-    aspect-ratio: auto;
-    border-radius: 16px;
+    margin-bottom: 30px;
     overflow: hidden;
-    margin-bottom: 25px;
+    border-radius: 19px;
+
+    background: rgba(199,125,255,0.08);
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.35),
+        0 0 0 1px rgba(220,170,255,0.15);
 }
 
 .capa img {
@@ -116,41 +195,98 @@ body {
     height: auto;
     display: block;
     object-fit: contain;
-    object-position: center top;
-    border-radius: 16px;
-}
+    object-position: center;
+    border-radius: 19px;
 }
 
-/* Texto */
+/* TÍTULOS */
 
 h2 {
-    font-size: 23px;
-    margin-bottom: 12px;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
 }
+
+h3 {
+    font-weight: 600;
+}
+
+/* DESCRIÇÃO */
 
 .descricao {
-    color: #c5b8ce;
-    line-height: 1.7;
-    font-size: 14px;
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: left;
+    white-space: normal;
 }
 
-/* Player */
+/* SEGUNDO TÍTULO */
+
+.titulo-mensagem {
+    color: var(--roxo-claro);
+    font-size: 19px;
+    margin-top: 28px;
+    margin-bottom: 14px;
+}
+
+/* DIVISÓRIA */
+
+.divisoria {
+    width: 65px;
+    height: 2px;
+    margin: 25px 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--roxo),
+        transparent
+    );
+}
+
+/* PLAYERS */
 
 .player {
     margin-top: 25px;
-    background: #21152b;
-    border-radius: 16px;
-    padding: 18px;
+    padding: 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(75,39,99,0.35),
+        rgba(28,17,39,0.8)
+    );
+
+    border: 1px solid rgba(220,170,255,0.13);
+
+    border-radius: 19px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.player:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(199,125,255,0.35);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.2);
 }
 
 .player small {
-    color: #c58bea;
-    letter-spacing: 2px;
+    display: block;
+    color: var(--roxo-claro);
+    letter-spacing: 2.5px;
     font-size: 10px;
+    font-weight: bold;
 }
 
 .player h3 {
-    margin: 10px 0 15px;
+    font-size: 17px;
+    margin: 12px 0 17px;
 }
 
 iframe {
@@ -158,223 +294,110 @@ iframe {
     height: 152px;
     border: none;
     border-radius: 12px;
+    display: block;
 }
 
-/* Rodapé */
+/* RODAPÉ */
 
 .rodape {
     text-align: center;
     margin-top: 35px;
     color: #bda8ca;
-    font-size: 13px;
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
 .rodape span {
-    color: #d69aff;
-    font-size: 22px;
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="background"></div>
-
-<div class="container">
-
-    <header class="topo">
-        <span>UM CANTINHO ESPECIAL</span>
-        <h1> Para você ᥫ᭡ </h1>
-    </header>
-
-    <main class="card">
-
-        <div class="capa">
-    <img src="Amor.jpg" alt="♡">
-</div>
-
-        <h2> Meu lugar favorito </h2>
-
-        <p class="descricao">
-            <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> AMOR </title>
-
-<style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #100817;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-/* Fundo */
-
-.background {
-    position: fixed;
-    inset: 0;
-    background:
-    radial-gradient(circle at top, #572477 0%, transparent 55%),
-    linear-gradient(160deg, #160b20, #09060e);
-    z-index: -2;
-}
-
-/* Corações */
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    color: #c77dff;
-    animation: subir linear infinite;
-    opacity: 0;
-    z-index: -1;
-}
-
-@keyframes subir {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-/* Conteúdo */
-
-.container {
-    width: 90%;
-    max-width: 430px;
-    margin: auto;
-    padding: 45px 0;
-}
-
-/* Cabeçalho */
-
-.topo {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.topo span {
-    color: #d8a3ff;
-    font-size: 13px;
-    letter-spacing: 4px;
-}
-
-.topo h1 {
+    display: inline-block;
+    color: var(--roxo-claro);
+    font-size: 25px;
     margin-top: 12px;
-    font-size: 32px;
-    background: linear-gradient(90deg, #fff, #d69aff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(
+        0 0 10px rgba(199,125,255,0.5)
+    );
 }
 
-/* Cartão */
+/* ANIMAÇÃO DE ENTRADA */
 
-.card {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(220,170,255,0.18);
-    border-radius: 22px;
-    padding: 25px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 10px 40px #00000055;
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Imagem */
+/* CELULARES */
 
-.capa {
-    width: 100%;
-    aspect-ratio: 1/1;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #642c91, #bd76e8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 85px;
-    margin-bottom: 25px;
-}
-.capa img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: contain;
-    object-position: center top;
-    border-radius: 16px;
-}
+@media (max-width: 480px) {
 
-/* Texto */
+    .container {
+        width: 91%;
+        padding: 45px 0 25px;
+    }
 
-h2 {
-    font-size: 23px;
-    margin-bottom: 12px;
-}
+    .topo {
+        margin-bottom: 28px;
+    }
 
-.descricao {
-    color: #c5b8ce;
-    line-height: 1.7;
-    font-size: 14px;
-}
+    .topo span {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
 
-/* Player */
+    .card {
+        padding: 19px;
+        border-radius: 22px;
+    }
 
-.player {
-    margin-top: 25px;
-    background: #21152b;
-    border-radius: 16px;
-    padding: 18px;
-}
+    .capa {
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
 
-.player small {
-    color: #c58bea;
-    letter-spacing: 2px;
-    font-size: 10px;
-}
+    .capa img {
+        border-radius: 15px;
+    }
 
-.player h3 {
-    margin: 10px 0 15px;
+    h2 {
+        font-size: 23px;
+    }
+
+    .descricao {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .player {
+        padding: 15px;
+    }
+
+    .player h3 {
+        font-size: 16px;
+    }
+
 }
 
-iframe {
-    width: 100%;
-    height: 152px;
-    border: none;
-    border-radius: 12px;
-}
+/* ACESSIBILIDADE */
 
-/* Rodapé */
+@media (prefers-reduced-motion: reduce) {
 
-.rodape {
-    text-align: center;
-    margin-top: 35px;
-    color: #bda8ca;
-    font-size: 13px;
-}
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 
-.rodape span {
-    color: #d69aff;
-    font-size: 22px;
 }
 
 </style>
+
 </head>
 
 <body>
@@ -384,342 +407,77 @@ iframe {
 <div class="container">
 
     <header class="topo">
-        <span></span>
-        <h1>ᥫ᭡</h1>
+
+        <span>UM CANTINHO ESPECIAL</span>
+
+        <h1>Para você ᥫ᭡</h1>
+
     </header>
+
 
     <main class="card">
 
         <div class="capa">
-          <img src="Amor.jpg" alt="♡">  
+
+            <img src="Amor.jpg" alt="♡">
+
         </div>
+
 
         <h2>Meu lugar favorito</h2>
 
-        <p class="descricao">
-            <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para você 💜</title>
+        <div class="divisoria"></div>
 
-<style>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #100817;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-/* Fundo */
-
-.background {
-    position: fixed;
-    inset: 0;
-    background:
-    radial-gradient(circle at top, #572477 0%, transparent 55%),
-    linear-gradient(160deg, #160b20, #09060e);
-    z-index: -2;
-}
-
-/* Corações */
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    color: #c77dff;
-    animation: subir linear infinite;
-    opacity: 0;
-    z-index: -1;
-}
-
-@keyframes subir {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-/* Conteúdo */
-
-.container {
-    width: 90%;
-    max-width: 430px;
-    margin: auto;
-    padding: 45px 0;
-}
-
-/* Cabeçalho */
-
-.topo {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.topo span {
-    color: #d8a3ff;
-    font-size: 13px;
-    letter-spacing: 4px;
-}
-
-.topo h1 {
-    margin-top: 12px;
-    font-size: 32px;
-    background: linear-gradient(90deg, #fff, #d69aff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* Cartão */
-
-.card {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(220,170,255,0.18);
-    border-radius: 22px;
-    padding: 25px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 10px 40px #00000055;
-}
-
-/* Imagem */
-
-.capa {
-    width: 100%;
-    aspect-ratio: 1/1;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #642c91, #bd76e8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 85px;
-    margin-bottom: 25px;
-}
-.capa img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 16px;
-}
-
-/* Texto */
-
-h2 {
-    font-size: 23px;
-    margin-bottom: 12px;
-}
-
-.descricao {
-    color: #c5b8ce;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-/* Player */
-
-.player {
-    margin-top: 25px;
-    background: #21152b;
-    border-radius: 16px;
-    padding: 18px;
-}
-
-.player small {
-    color: #c58bea;
-    letter-spacing: 2px;
-    font-size: 10px;
-}
-
-.player h3 {
-    margin: 10px 0 15px;
-}
-
-iframe {
-    width: 100%;
-    height: 152px;
-    border: none;
-    border-radius: 12px;
-}
-
-/* Rodapé */
-
-.rodape {
-    text-align: center;
-    margin-top: 35px;
-    color: #bda8ca;
-    font-size: 13px;
-}
-
-.rodape span {
-    color: #d69aff;
-    font-size: 22px;
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="background"></div>
-
-<div class="container">
-
-    <header class="topo">
-        <span>UM CANTINHO ESPECIAL</span>
-        <h1>Para você 💜</h1>
-    </header>
-
-    <main class="card">
-
-        <div class="capa">
-    <img src="Amor.jpg" alt="Linda">
-</div>
-
-        <h2>Mulher Perfeita</h2>
+        <h3 class="titulo-mensagem">Mulher Perfeita</h3>
 
         <p class="descricao">
+
             Oii amor, todo bem ? era isso que eu tava querendo fazer pra vc,
-          mesmo eu sendo meio impaciente quando não consigo fazer algo direito, 
-          mas tentei fazer.
-          Quero que vc saiba que sempre vou te amar, cuidar de vc, mesmo de longe,
-          mas quando formos morar juntos vai ser a melhor coisa e vou poder cuidar melhor de vc, 
-          nunca vai faltar amor. Eu te admiro muito, sei que é muito inteligente, esforçada,
-          muito linda e uma gostosa, espero que vc consiga tudo oq quiser, mas independente de qualquer coisa, 
-          vou tá do seu lado até os últimos dias da minha vida BB. Eu te amooo infinitamente!!! Agora é a parte das referências da Marvel:
-          É só você quem eu vejo, você é a minha direção e sempre será minha direção, em todos os universos eu vou te amar!!!
+            mesmo eu sendo meio impaciente quando não consigo fazer algo direito,
+            mas tentei fazer.
+
+            Quero que vc saiba que sempre vou te amar, cuidar de vc, mesmo de longe,
+            mas quando formos morar juntos vai ser a melhor coisa e vou poder cuidar melhor de vc,
+            nunca vai faltar amor.
+
+            Eu te admiro muito, sei que é muito inteligente, esforçada,
+            muito linda e uma gostosa, espero que vc consiga tudo oq quiser,
+            mas independente de qualquer coisa,
+            vou tá do seu lado até os últimos dias da minha vida BB.
+
+            Eu te amooo infinitamente!!!
+
+            Agora é a parte das referências da Marvel:
+
+            É só você quem eu vejo, você é a minha direção e sempre será minha direção,
+            em todos os universos eu vou te amar!!!
+
         </p>
-        
 
-        
-    </main>
 
-    <footer class="rodape">
-        Feito com carinho
-        <br>
-        <span>💜</span>
-    </footer>
+        <!-- PRIMEIRA MÚSICA -->
 
-</div>
-
-<script>
-
-// Corações animados
-
-function criarCoracao() {
-
-    const coracao = document.createElement("div");
-
-    coracao.classList.add("heart");
-
-    coracao.innerHTML = "💜";
-
-    coracao.style.left = Math.random() * 100 + "vw";
-
-    coracao.style.fontSize =
-        (Math.random() * 18 + 12) + "px";
-
-    coracao.style.animationDuration =
-        (Math.random() * 5 + 5) + "s";
-
-    document.body.appendChild(coracao);
-
-    setTimeout(() => {
-        coracao.remove();
-    }, 10000);
-
-}
-
-setInterval(criarCoracao, 450);
-
-</script>
-
-</body>
-</html>
-        </p>
-        
         <div class="player">
+
             <small>TOCANDO PARA VOCÊ</small>
 
             <h3>Sei que gosta dessa ♡</h3>
 
             <iframe
-    src="https://open.spotify.com/embed/track/0fBSs3fRoh1yJcne77fdu9?utm_source=generator"
-    width="100%"
-    height="152"
-    frameBorder="0"
-    allowfullscreen=""
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
-</iframe>
-
-      
+                src="https://open.spotify.com/embed/track/0fBSs3fRoh1yJcne77fdu9?utm_source=generator"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
 
         </div>
 
 
-    
-    </main>
-
-    <footer class="rodape">
-              
-        <br>
-        <span>💜</span>
-    </footer>
-
-</div>
-
-<script>
-
-// Corações animados
-
-function criarCoracao() {
-
-    const coracao = document.createElement("div");
-
-    coracao.classList.add("heart");
-
-    coracao.innerHTML = "💜";
-
-    coracao.style.left = Math.random() * 100 + "vw";
-
-    coracao.style.fontSize =
-        (Math.random() * 18 + 12) + "px";
-
-    coracao.style.animationDuration =
-        (Math.random() * 5 + 5) + "s";
-
-    document.body.appendChild(coracao);
-
-    setTimeout(() => {
-        coracao.remove();
-    }, 10000);
-
-}
-
-setInterval(criarCoracao, 450);
-
-</script>
-
-</body>
-</html>
-        </p>
+        <!-- SEGUNDA MÚSICA -->
 
         <div class="player">
 
@@ -728,32 +486,36 @@ setInterval(criarCoracao, 450);
             <h3>Nossa música ♡</h3>
 
             <iframe
-    src="https://open.spotify.com/embed/track/3oNQ6NkihVzQkV5qhk2Pbe?utm_source=generator"
-    width="100%"
-    height="152"
-    frameBorder="0"
-    allowfullscreen=""
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
-</iframe>
-
-      
+                src="https://open.spotify.com/embed/track/3oNQ6NkihVzQkV5qhk2Pbe?utm_source=generator"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
 
         </div>
 
     </main>
 
+
     <footer class="rodape">
+
         Feito com carinho
+
         <br>
+
         <span>💜</span>
+
     </footer>
 
 </div>
 
+
 <script>
 
-// Corações animados
+// CORAÇÕES ANIMADOS
 
 function criarCoracao() {
 
@@ -761,7 +523,7 @@ function criarCoracao() {
 
     coracao.classList.add("heart");
 
-    coracao.innerHTML = "♥";
+    coracao.innerHTML = "💜";
 
     coracao.style.left = Math.random() * 100 + "vw";
 
@@ -774,12 +536,14 @@ function criarCoracao() {
     document.body.appendChild(coracao);
 
     setTimeout(() => {
+
         coracao.remove();
+
     }, 10000);
 
 }
 
-setInterval(criarCoracao, 450);
+setInterval(criarCoracao, 700);
 
 </script>
 
